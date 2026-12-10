@@ -376,18 +376,27 @@
     /* Team */
 
     .team-card { text-align: center; }
-    .avatar {
-      width: 75px;
-      height: 75px;
-      border-radius: 50%;
-      margin: 0 auto 20px;
+    .team-grid {
       display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--purple), var(--cyan));
-      color: white;
-      font-size: 27px;
-      font-weight: 700;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 660px;
+      gap: 20px;
+      margin: 45px auto 0;
     }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      display: block;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--purple), var(--cyan));
+    }
+
+    .team-card h3 { margin-bottom: 6px; }
+    .team-card p { color: var(--muted); font-size: 14px; }
+    .team-link { display: inline-block; margin-top: 18px; color: var(--cyan); font-size: 13px; font-weight: 700; }
 
     /* CTA */
 
@@ -583,6 +592,7 @@
 
     @media(max-width: 560px) {
       .grid, .steps { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; max-width: 320px; }
       .hero h1 { letter-spacing: -2px; }
       .section { padding: 72px 0; }
       .about-panel { padding: 24px; }
@@ -602,7 +612,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#projects">Projects</a></li>
-
+      <li><a href="#team">Team</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -829,6 +839,31 @@
           <h3>Deliver</h3>
           <p>Launch the project and provide agreed support.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+
+  <section class="section dark-section" id="team">
+    <div class="container">
+      <span class="section-label">THE PEOPLE BEHIND IT</span>
+      <h2 class="section-title">Meet the <span class="gradient">team.</span></h2>
+      <p class="section-desc">The people building thoughtful digital solutions.</p>
+
+      <div class="team-grid">
+        <article class="card team-card">
+          <img class="avatar" src="public/ritesh-yadav.jpg" alt="Ritesh Yadav">
+          <h3>Ritesh Yadav</h3>
+          <p>Software Developer · .NET, Next.js &amp; databases</p>
+          <a class="team-link" href="https://ritesh-portfolio-1-eosin.vercel.app/" target="_blank" rel="noopener noreferrer">View portfolio ↗</a>
+        </article>
+        <article class="card team-card">
+          <img class="avatar" src="public/amrit-sanjay-paswan.png" alt="Amrit Sanjay Paswan">
+          <h3>Amrit Sanjay Paswan</h3>
+          <p>B.Sc. Computer Science Student · Aspiring Software Developer</p>
+          <a class="team-link" href="https://amirtportfolio.vercel.app/" target="_blank" rel="noopener noreferrer">View portfolio ↗</a>
+        </article>
       </div>
     </div>
   </section>
